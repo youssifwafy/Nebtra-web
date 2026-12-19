@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEBTRA — Coming Soon</title>
+  <meta name="description" content="NEBTRA — Custom Web Applications & AI Systems. Launching soon." />
+  <meta name="theme-color" content="#F4F3EF" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="NEBTRA — Coming Soon" />
+  <meta property="og:description" content="Custom Web Applications & AI Systems — Launching Soon." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nebtra.tech" />
+
+  <!-- Exact 4-Polygon NEBTRA Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -24 233 228'%3E%3Crect x='-24' y='-24' width='233' height='228' rx='28' fill='%23111214'/%3E%3Cpolygon points='0,51 58,1 127,61 127,110 58,50 0,100' fill='%23F4F3EF'/%3E%3Cpolygon points='58,70 127,130 185,80 185,129 127,179 58,119' fill='%23F4F3EF'/%3E%3Cpolygon points='0,117 43,80 43,180 0,180' fill='%23FF4D2A'/%3E%3Cpolygon points='142,0 185,0 185,63 142,100' fill='%23FF4D2A'/%3E%3C/svg%3E" />
+
+  <!-- Official NEBTRA Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       NEBTRA IDENTITY v2.0 — CANONICAL TOKENS
+       ========================================================= */
+    :root {
+      --nebtra-obsidian: #111214;
+      --nebtra-alabaster: #F4F3EF;
+      --nebtra-coral: #FF4D2A;
+      --nebtra-titanium: #A3A8B0;
+      --nebtra-graphite: #1E2024;
+
+      --font-display: 'Space Grotesk', 'Hanken Grotesk', sans-serif;
+      --font-sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      --ease-swiss: cubic-bezier(0.22, 1, 0.36, 1);
+      --mx: 50%;
+      --my: 48%;
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #F4F3EF;
+      --bg-surface: #FFFFFF;
+      --ink-primary: #111214;
+      --ink-secondary: #1E2024;
+      --ink-muted: #555A64;
+      --border-hairline: rgba(17, 18, 20, 0.13);
+      --border-strong: rgba(17, 18, 20, 0.28);
+      --grid-line: rgba(17, 18, 20, 0.055);
+      --glow-coral: rgba(255, 77, 42, 0.09);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #111214;
+      --bg-surface: #17191C;
+      --ink-primary: #F4F3EF;
+      --ink-secondary: #D6D8DD;
+      --ink-muted: #A3A8B0;
+      --border-hairline: rgba(244, 243, 239, 0.11);
+      --border-strong: rgba(244, 243, 239, 0.25);
+      --grid-line: rgba(244, 243, 239, 0.045);
+      --glow-coral: rgba(255, 77, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 260ms var(--ease-swiss), color 260ms var(--ease-swiss);
+    }
+
+    /* Architectural 64px Swiss Grid + Subtle Cursor Ambient Light */
+    .grid-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .ambient-light {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        560px circle at var(--mx) var(--my),
+        var(--glow-coral),
+        transparent 68%
+      );
+      transition: opacity 300ms ease;
+    }
+
+    /* Main Full-Viewport Shell */
+    .shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: clamp(20px, 3vw, 36px) clamp(18px, 4vw, 44px);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 24px;
+    }
+
+    /* =========================================================
+       TOP BAR
+       ========================================================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 6px 11px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      background: color-mix(in srgb, var(--bg-surface) 75%, transparent);
+      backdrop-filter: blur(8px);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--nebtra-coral);
+      box-shadow: 0 0 0 0 rgba(255, 77, 42, 0.55);
+      animation: coralPulse 2.4s ease-out infinite;
+    }
+
+    @keyframes coralPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 77, 42, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(255, 77, 42, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 77, 42, 0); }
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      padding: 3px;
+      background: color-mix(in srgb, var(--bg-surface) 78%, transparent);
+      backdrop-filter: blur(8px);
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-swiss), color 180ms var(--ease-swiss), transform 120ms ease;
+    }
+
+    .theme-btn:active {
+      transform: scale(0.97);
+    }
+
+    .theme-btn.active {
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+    }
+
+    /* =========================================================
+       CENTER STAGE — LOGO + COMING SOON
+       ========================================================= */
+    .stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(32px, 6vh, 64px) 16px;
+    }
+
+    /* Minimal Swiss Corner Crosshairs */
+    .crosshair {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    .crosshair::before,
+    .crosshair::after {
+      content: '';
+      position: absolute;
+      background: var(--ink-primary);
+    }
+
+    .crosshair::before {
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+    }
+
+    .crosshair::after {
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+    }
+
+    .crosshair.tl { top: 8px; left: 0; }
+    .crosshair.tr { top: 8px; right: 0; }
+    .crosshair.bl { bottom: 8px; left: 0; }
+    .crosshair.br { bottom: 8px; right: 0; }
+
+    /* Official NEBTRA Lockup (Exact PSD 4-Polygon Icon + Wordmark) */
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(16px, 2.4vw, 26px);
+      margin-bottom: clamp(30px, 5vh, 46px);
+      position: relative;
+    }
+
+    .mark-svg {
+      width: clamp(54px, 7vw, 76px);
+      height: auto;
+      display: block;
+      overflow: visible;
+      flex-shrink: 0;
+    }
+
+    /* Smooth 4-Polygon Architectural Entrance */
+    .poly-black-top {
+      fill: var(--ink-primary);
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: enterTop 820ms var(--ease-swiss) 80ms both;
+      transition: fill 260ms var(--ease-swiss);
+    }
+
+    .poly-black-bottom {
+      fill: var(--ink-primary);
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: enterBottom 820ms var(--ease-swiss) 120ms both;
+      transition: fill 260ms var(--ease-swiss);
+    }
+
+    .poly-coral-left {
+      fill: var(--nebtra-coral);
+      animation: enterCoralLeft 780ms var(--ease-swiss) 260ms both;
+    }
+
+    .poly-coral-right {
+      fill: var(--nebtra-coral);
+      animation: enterCoralRight 780ms var(--ease-swiss) 260ms both;
+    }
+
+    @keyframes enterTop {
+      from { opacity: 0; transform: translate(-22px, -18px); }
+      to { opacity: 1; transform: translate(0, 0); }
+    }
+
+    @keyframes enterBottom {
+      from { opacity: 0; transform: translate(22px, 18px); }
+      to { opacity: 1; transform: translate(0, 0); }
+    }
+
+    @keyframes enterCoralLeft {
+      from { opacity: 0; transform: translateY(34px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes enterCoralRight {
+      from { opacity: 0; transform: translateY(-34px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Official Wordmark Mask (with subtle 41° ambient sheen) */
+    .wordmark-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      animation: fadeSlideIn 760ms var(--ease-swiss) 360ms both;
+    }
+
+    .wordmark-mask {
+      display: block;
+      width: clamp(148px, 21vw, 206px);
+      aspect-ratio: 476 / 96;
+      background-color: var(--ink-primary);
+      -webkit-mask-image: url('./assets/nebtra-wordmark-mask.png');
+      mask-image: url('./assets/nebtra-wordmark-mask.png');
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-position: left center;
+      mask-position: left center;
+      position: relative;
+      transition: background-color 260ms var(--ease-swiss);
+    }
+
+    /* Subtle periodic 41° sheen across the wordmark */
+    .wordmark-mask::after {
+      content: '';
+      position: absolute;
+      inset: -40% -20%;
+      background: linear-gradient(
+        131deg,
+        transparent 40%,
+        rgba(255, 77, 42, 0.35) 50%,
+        transparent 60%
+      );
+      transform: translateX(-120%);
+      animation: sheenSweep 6.5s var(--ease-swiss) 1.4s infinite;
+    }
+
+    @keyframes sheenSweep {
+      0%, 72% { transform: translateX(-120%); }
+      92%, 100% { transform: translateX(130%); }
+    }
+
+    /* Display Headline: COMING SOON. */
+    .headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8.2vw, 6.2rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      margin-bottom: 18px;
+      animation: fadeUp 780ms var(--ease-swiss) 460ms both;
+    }
+
+    .headline .dot {
+      color: var(--nebtra-coral);
+    }
+
+    .subtitle {
+      font-size: clamp(0.98rem, 1.5vw, 1.14rem);
+      color: var(--ink-muted);
+      max-width: 520px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      animation: fadeUp 780ms var(--ease-swiss) 560ms both;
+    }
+
+    /* Subtle Hairline Divider with Coral Diamond */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: min(320px, 72vw);
+      margin-bottom: 28px;
+      animation: fadeUp 780ms var(--ease-swiss) 620ms both;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border-hairline);
+    }
+
+    .divider-diamond {
+      width: 7px;
+      height: 7px;
+      background: var(--nebtra-coral);
+      transform: rotate(45deg);
+    }
+
+    /* Clean Contact CTA */
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink-primary);
+      text-decoration: none;
+      padding: 11px 20px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      background: color-mix(in srgb, var(--bg-surface) 80%, transparent);
+      backdrop-filter: blur(8px);
+      transition: border-color 180ms var(--ease-swiss), background-color 180ms var(--ease-swiss), color 180ms var(--ease-swiss), transform 140ms ease;
+      animation: fadeUp 780ms var(--ease-swiss) 700ms both;
+    }
+
+    .contact-link:hover {
+      border-color: var(--nebtra-coral);
+      background: var(--nebtra-coral);
+      color: #FFFFFF;
+    }
+
+    .contact-link:active {
+      transform: scale(0.97);
+    }
+
+    .contact-link .arrow {
+      display: inline-block;
+      transition: transform 180ms var(--ease-swiss);
+    }
+
+    .contact-link:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateX(-14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       BOTTOM BAR
+       ========================================================= */
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bottom-tag {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    @media (max-width: 560px) {
+      .brand-lockup {
+        gap: 14px;
+      }
+      .status-pill {
+        font-size: 10px;
+        padding: 5px 9px;
+      }
+      .bottom-bar {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+  <div class="ambient-light" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- Top Architectural Header -->
+    <header class="top-bar">
+      <div class="status-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>NEBTRA.TECH // LAUNCHING SOON</span>
+      </div>
+
+      <div class="theme-toggle" role="group" aria-label="Color theme">
+        <button type="button" class="theme-btn active" id="btnLight">Light</button>
+        <button type="button" class="theme-btn" id="btnDark">Dark</button>
+      </div>
+    </header>
+
+    <!-- Centerpiece -->
+    <main class="stage">
+      <span class="crosshair tl" aria-hidden="true"></span>
+      <span class="crosshair tr" aria-hidden="true"></span>
+      <span class="crosshair bl" aria-hidden="true"></span>
+      <span class="crosshair br" aria-hidden="true"></span>
+
+      <!-- Exact NEBTRA 4-Polygon Mark + Official Wordmark -->
+      <div class="brand-lockup" aria-label="NEBTRA">
+        <svg
+          class="mark-svg"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 185 180"
+          role="img"
+          aria-label="NEBTRA Logo Mark"
+        >
+          <polygon class="poly-black-top" points="0,51 58,1 127,61 127,110 58,50 0,100" />
+          <polygon class="poly-black-bottom" points="58,70 127,130 185,80 185,129 127,179 58,119" />
+          <polygon class="poly-coral-left" points="0,117 43,80 43,180 0,180" />
+          <polygon class="poly-coral-right" points="142,0 185,0 185,63 142,100" />
+        </svg>
+
+        <div class="wordmark-wrap">
+          <span class="wordmark-mask" role="img" aria-label="NEBTRA"></span>
+        </div>
+      </div>
+
+      <h1 class="headline">Coming Soon<span class="dot">.</span></h1>
+      <p class="subtitle">
+        Custom web applications &amp; AI systems — engineered with precision.
+      </p>
+
+      <div class="divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-diamond"></span>
+        <span class="divider-line"></span>
+      </div>
+
+      <a class="contact-link" href="mailto:hello@nebtra.tech">
+        <span>hello@nebtra.tech</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </main>
+
+    <!-- Bottom Hairline Footer -->
+    <footer class="bottom-bar">
+      <span><span class="bottom-tag">NEBTRA</span> · SOFTWARE AGENCY</span>
+      <span>© 2026 NEBTRA</span>
+    </footer>
+  </div>
+
+  <script>
+    const html = document.documentElement;
+    const btnLight = document.getElementById('btnLight');
+    const btnDark = document.getElementById('btnDark');
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+    function setTheme(mode) {
+      html.setAttribute('data-theme', mode);
+      btnLight.classList.toggle('active', mode === 'light');
+      btnDark.classList.toggle('active', mode === 'dark');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', mode === 'dark' ? '#111214' : '#F4F3EF');
+      }
+      try { localStorage.setItem('nebtra-theme', mode); } catch {}
+    }
+
+    btnLight.addEventListener('click', () => setTheme('light'));
+    btnDark.addEventListener('click', () => setTheme('dark'));
+
+    try {
+      const saved = localStorage.getItem('nebtra-theme');
+      if (saved === 'dark' || saved === 'light') setTheme(saved);
+    } catch {}
+
+    // Subtle pointer-following ambient light on desktop
+    if (window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', (e) => {
+        html.style.setProperty('--mx', `${(e.clientX / window.innerWidth) * 100}%`);
+        html.style.setProperty('--my', `${(e.clientY / window.innerHeight) * 100}%`);
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
